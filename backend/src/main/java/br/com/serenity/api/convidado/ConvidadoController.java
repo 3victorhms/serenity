@@ -1,6 +1,7 @@
 package br.com.serenity.api.convidado;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,7 +59,7 @@ public class ConvidadoController {
         Convidado c = new Convidado(evento, form.nome().trim(), vazioParaNulo(form.observacao()));
         if (!AcessoEvento.ehAdmin(jwt)) {
             c.setAdicionadoNaEntrada(true);
-            c.setChegadaEm(Instant.now());
+            c.setChegadaEm(Instant.now().truncatedTo(ChronoUnit.MICROS));
         }
         return ConvidadoDto.de(convidados.save(c));
     }
@@ -119,7 +120,7 @@ public class ConvidadoController {
         acesso.verificar(jwt, eventoId);
         Convidado c = buscar(eventoId, id);
         if (c.getChegadaEm() == null) {
-            c.setChegadaEm(Instant.now());
+            c.setChegadaEm(Instant.now().truncatedTo(ChronoUnit.MICROS));
         }
         return ConvidadoDto.de(c);
     }

@@ -1,6 +1,7 @@
 package br.com.serenity.api.convidado;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import br.com.serenity.api.evento.Evento;
 import jakarta.persistence.Column;
@@ -39,7 +40,7 @@ public class Convidado {
     private boolean adicionadoNaEntrada;
 
     @Column(name = "criado_em", nullable = false, updatable = false)
-    private Instant criadoEm = Instant.now();
+    private Instant criadoEm = Instant.now().truncatedTo(ChronoUnit.MICROS);
 
     protected Convidado() {
     }

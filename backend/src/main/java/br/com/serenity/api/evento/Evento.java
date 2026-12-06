@@ -1,6 +1,7 @@
 package br.com.serenity.api.evento;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -40,7 +41,7 @@ public class Evento {
     private String codigoAcesso;
 
     @Column(name = "criado_em", nullable = false, updatable = false)
-    private Instant criadoEm = Instant.now();
+    private Instant criadoEm = Instant.now().truncatedTo(ChronoUnit.MICROS);
 
     public Long getId() {
         return id;
