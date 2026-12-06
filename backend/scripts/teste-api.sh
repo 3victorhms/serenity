@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Testa os fluxos principais da API rodando em $API (padrão http://localhost:8080).
-# Uso: ADMIN_EMAIL=... ADMIN_PASSWORD=... ./scripts/teste-api.sh
 set -euo pipefail
 
 API="${API:-http://localhost:8080}"
@@ -8,7 +6,6 @@ EMAIL="${ADMIN_EMAIL:?defina ADMIN_EMAIL}"
 SENHA="${ADMIN_PASSWORD:?defina ADMIN_PASSWORD}"
 FALHAS=0
 
-# req METODO CAMINHO [TOKEN] [JSON] -> imprime "STATUS CORPO"
 req() {
   local metodo=$1 caminho=$2 token=${3:-} corpo=${4:-}
   local args=(-s -o /tmp/resp.json -w '%{http_code}' -X "$metodo" "$API$caminho" -H 'Content-Type: application/json')
@@ -69,7 +66,6 @@ OUTRO=$(jq -r .id <<<"$CORPO")
 req GET /api/eventos "$ADMIN"; esperar "listar eventos" 200
 conferir "contagem na lista" "$(jq -r ".[] | select(.id==$EVENTO) | .totalConvidados" <<<"$CORPO")" "3"
 
-# --- Segurança ---
 req POST /api/auth/codigo "" '{"codigo":"ZZZZZZ"}'; esperar "código errado" 401
 CODIGO_MINUSCULO=$(tr '[:upper:]' '[:lower:]' <<<"$CODIGO")
 req POST /api/auth/codigo "" "{\"codigo\":\" $CODIGO_MINUSCULO \"}"; esperar "entrar com o código (minúsculo)" 200
@@ -109,7 +105,6 @@ req GET "/api/eventos/$EVENTO" "$ADMIN"; esperar "resumo do evento" 200
 conferir "total 4" "$(jq -r .totalConvidados <<<"$CORPO")" "4"
 conferir "1 presente" "$(jq -r .presentes <<<"$CORPO")" "1"
 
-# --- Cerimonialista edita e troca o código ---
 req PUT "/api/eventos/$EVENTO/convidados/$JOAO" "$ADMIN" '{"nome":"João Lima Filho","observacao":"mesa 2"}'; esperar "editar convidado" 200
 conferir "nome editado" "$(jq -r .nome <<<"$CORPO")" "João Lima Filho"
 req DELETE "/api/eventos/$EVENTO/convidados/$JOAO" "$ADMIN"; esperar "apagar convidado" 204

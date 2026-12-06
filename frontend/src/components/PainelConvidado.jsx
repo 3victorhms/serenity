@@ -3,10 +3,6 @@ import { api } from '../api.js'
 import { hora } from '../util.js'
 import { Botao, Campo, Erro } from './ui.jsx'
 
-/**
- * Detalhes de um convidado. A cerimonialista edita e apaga;
- * todos podem marcar ou desfazer a chegada.
- */
 export default function PainelConvidado({ eventoId, convidado, podeEditar, aoMudar, aoApagar }) {
   const [nome, setNome] = useState(convidado.nome)
   const [observacao, setObservacao] = useState(convidado.observacao || '')

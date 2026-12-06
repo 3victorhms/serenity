@@ -6,7 +6,6 @@ export const TIPOS = {
   OUTRO: 'Outro',
 }
 
-/** "2026-12-12T19:00:00" -> Date no fuso do aparelho (a API guarda a hora local do evento). */
 export function paraData(iso) {
   return new Date(iso)
 }
@@ -31,12 +30,10 @@ export function hora(iso) {
   return paraData(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 }
 
-/** Valor para <input type="datetime-local"> */
 export function paraCampoData(iso) {
   return iso ? iso.slice(0, 16) : ''
 }
 
-/** Tira acentos e deixa minúsculo, para a busca achar "Joao" em "João". */
 export function normalizar(texto) {
   return (texto || '')
     .normalize('NFD')

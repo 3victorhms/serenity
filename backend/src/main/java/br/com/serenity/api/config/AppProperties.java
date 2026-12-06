@@ -5,10 +5,8 @@ import java.util.List;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-/** Configurações lidas do application.properties / variáveis de ambiente. */
 @ConfigurationProperties(prefix = "app")
 public record AppProperties(Admin admin, Jwt jwt, Cors cors) {
-
     public record Admin(String email, String senha) {
     }
 
@@ -16,7 +14,6 @@ public record AppProperties(Admin admin, Jwt jwt, Cors cors) {
     }
 
     public record Cors(String origens) {
-
         public List<String> lista() {
             if (origens == null || origens.isBlank()) {
                 return List.of();

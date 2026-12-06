@@ -26,7 +26,6 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
 @Configuration
 public class SecurityConfig {
-
     public static final String ADMIN = "SCOPE_ADMIN";
     public static final String SEGURANCA = "SCOPE_SEGURANCA";
 
@@ -45,7 +44,6 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/health", "/api/auth/**").permitAll()
-                        // Só a cerimonialista cria, edita e apaga eventos
                         .requestMatchers(HttpMethod.GET, "/api/eventos").hasAuthority(ADMIN)
                         .requestMatchers(HttpMethod.POST, "/api/eventos").hasAuthority(ADMIN)
                         .requestMatchers(HttpMethod.PUT, "/api/eventos/*").hasAuthority(ADMIN)
@@ -54,8 +52,6 @@ public class SecurityConfig {
                         .requestMatchers("/api/eventos/*/convidados/lote").hasAuthority(ADMIN)
                         .requestMatchers(HttpMethod.PUT, "/api/eventos/*/convidados/*").hasAuthority(ADMIN)
                         .requestMatchers(HttpMethod.DELETE, "/api/eventos/*/convidados/*").hasAuthority(ADMIN)
-                        // O resto (ver lista, marcar presença, adicionar na entrada) vale para os dois perfis;
-                        // AcessoEvento confere se o segurança é daquele evento
                         .requestMatchers("/api/**").hasAnyAuthority(ADMIN, SEGURANCA)
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));

@@ -28,7 +28,6 @@ export function Girando() {
   )
 }
 
-/** Campo de formulário com rótulo, no estilo dos ajustes do iPhone. */
 export function Campo({ rotulo, multilinha, className = '', ...props }) {
   const id = useId()
   const classe = `w-full rounded-xl bg-cartao px-4 py-3 text-tinta placeholder:text-tinta-2/70 outline-none ring-1 ring-linha focus:ring-2 focus:ring-destaque ${className}`
@@ -53,7 +52,6 @@ export function Erro({ children }) {
   )
 }
 
-/** Grupo de linhas com cantos arredondados, como as listas do iOS. */
 export function Grupo({ titulo, children, className = '' }) {
   return (
     <section className={className}>
@@ -63,7 +61,6 @@ export function Grupo({ titulo, children, className = '' }) {
   )
 }
 
-/** Painel que sobe de baixo (sheet do iOS). */
 export function Painel({ aberto, aoFechar, titulo, children }) {
   useEffect(() => {
     if (!aberto) return
@@ -95,7 +92,6 @@ export function Painel({ aberto, aoFechar, titulo, children }) {
   )
 }
 
-/** Controle segmentado do iOS. */
 export function Segmentos({ opcoes, valor, aoMudar, rotulo }) {
   return (
     <div role="radiogroup" aria-label={rotulo} className="flex rounded-[10px] bg-linha/70 p-0.5">

@@ -12,13 +12,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-/**
- * Freia quem tenta adivinhar códigos ou senhas: conta as tentativas que falharam
- * por IP e no total. Fica em memória, o que basta com uma instância só no Render.
- */
 @Component
 public class LimiteTentativas {
-
     private static final long JANELA_MS = Duration.ofMinutes(5).toMillis();
     private static final int MAX_POR_IP = 10;
     private static final int MAX_TOTAL = 100;

@@ -9,7 +9,8 @@ Sistema de lista de convidados da Serenity Cerimonial.
 serenity/
 ├── backend/     API REST em Spring Boot 4 (Java 21) + PostgreSQL, com Dockerfile
 ├── frontend/    Site em React + Tailwind (Vite)
-└── render.yaml  Configuração para subir tudo no Render
+├── netlify.toml Configuração do site no Netlify
+└── render.yaml  Configuração da API no Render
 ```
 
 ## Rodar no computador
@@ -43,11 +44,15 @@ npm run dev      # abre em http://localhost:5173
 
 Por padrão o site chama a API em `http://localhost:8080`. Para mudar, crie `frontend/.env` com `VITE_API_URL=...`.
 
-## Colocar no ar (Neon + Render, plano grátis)
+## Colocar no ar (Neon + Render + Netlify, plano grátis)
+
+- **Banco:** Neon (PostgreSQL)
+- **API:** Render (Docker)
+- **Site:** Netlify
 
 ### 1. Banco no Neon
 
-1. Crie um projeto no [Neon](https://neon.tech), de preferência na região **AWS US East (N. Virginia)**, a mesma do Render abaixo.
+1. Crie um projeto no [Neon](https://neon.tech).
 2. Em **Connect**, copie os dados de conexão. A string vem assim:
    `postgresql://USUARIO:SENHA@HOST.neon.tech/BANCO?sslmode=require`
 3. Separe em três partes para o Spring:
@@ -55,31 +60,26 @@ Por padrão o site chama a API em `http://localhost:8080`. Para mudar, crie `fro
    - `DATABASE_USERNAME` = `USUARIO`
    - `DATABASE_PASSWORD` = `SENHA`
 
-### 2. API e site no Render
+### 2. API no Render
 
-**Jeito mais rápido (Blueprint):** no Render, **New > Blueprint**, escolha este repositório. Ele lê o `render.yaml` e cria os dois serviços. Preencha as variáveis que ele pedir.
+New > Web Service > este repositório (ou **New > Blueprint**, que lê o `render.yaml`).
 
-**Jeito manual:**
+- Language: **Docker**
+- Root Directory: `backend`
+- Dockerfile Path: `./Dockerfile` (padrão)
+- Health Check Path: `/api/health`
+- Variáveis: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `JWT_SECRET` e `CORS_ORIGINS`
 
-- **API:** New > Web Service > este repositório.
-  - Language: **Docker**
-  - Root Directory: `backend`
-  - Dockerfile Path: `./Dockerfile` (padrão)
-  - Health Check Path: `/api/health`
-  - Variáveis: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `JWT_SECRET`, `CORS_ORIGINS`
-- **Site:** New > Static Site > este repositório.
-  - Root Directory: `frontend`
-  - Build Command: `npm ci && npm run build`
-  - Publish Directory: `dist`
-  - Variável: `VITE_API_URL` = endereço da API (ex.: `https://serenity-api.onrender.com`)
-  - Em **Redirects/Rewrites**, adicione: Source `/*`, Destination `/index.html`, Action **Rewrite**
-
-### 3. Ligar um no outro
-
-- Na API, `CORS_ORIGINS` = endereço do site (ex.: `https://serenity-frontend.onrender.com`). Para mais de um endereço, separe por vírgula.
-- No site, `VITE_API_URL` = endereço da API. Depois de mudar essa variável, faça um novo deploy do site, porque ela é lida na hora do build.
+`CORS_ORIGINS` é o endereço do site no Netlify (ex.: `https://serenity-cerimonial.netlify.app`). Para mais de um endereço, separe por vírgula.
 
 No plano grátis a API "dorme" depois de 15 minutos sem uso. O primeiro acesso depois disso demora cerca de um minuto, e o site avisa isso na tela. No dia do evento, abra o site uns minutos antes.
+
+### 3. Site no Netlify
+
+O `netlify.toml` na raiz já diz ao Netlify para compilar a pasta `frontend` e publicar `frontend/dist`.
+
+- Em **Project configuration > Environment variables**, defina `VITE_API_URL` com o endereço da API (ex.: `https://serenity-v6i6.onrender.com`).
+- Ela é lida na hora do build: depois de mudar, faça um novo deploy.
 
 ## Como funciona a segurança
 

@@ -22,7 +22,6 @@ import jakarta.validation.constraints.Size;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
-
     public record LoginAdmin(@NotBlank String email, @NotBlank String senha) {
     }
 
@@ -45,7 +44,6 @@ public class AuthController {
         this.limite = limite;
     }
 
-    /** Login da cerimonialista (e-mail e senha definidos nas variáveis ADMIN_EMAIL e ADMIN_PASSWORD). */
     @PostMapping("/admin")
     public RespostaLogin loginAdmin(@Valid @RequestBody LoginAdmin login, HttpServletRequest req) {
         limite.verificar(req);
@@ -65,7 +63,6 @@ public class AuthController {
         return new RespostaLogin(tokens.tokenAdmin(admin.email().trim()), "ADMIN", null);
     }
 
-    /** Entrada do segurança com o código do evento. */
     @PostMapping("/codigo")
     public RespostaLogin loginCodigo(@Valid @RequestBody LoginCodigo login, HttpServletRequest req) {
         limite.verificar(req);

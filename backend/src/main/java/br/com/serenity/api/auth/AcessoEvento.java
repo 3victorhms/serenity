@@ -8,10 +8,8 @@ import org.springframework.web.server.ResponseStatusException;
 import br.com.serenity.api.evento.Evento;
 import br.com.serenity.api.evento.EventoRepository;
 
-/** Confere se quem fez o pedido pode mexer neste evento. */
 @Component
 public class AcessoEvento {
-
     private final EventoRepository eventos;
 
     public AcessoEvento(EventoRepository eventos) {
@@ -28,7 +26,6 @@ public class AcessoEvento {
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Evento não encontrado."));
         }
 
-        // Segurança: só o evento do código que ele digitou
         if (!String.valueOf(eventoId).equals(jwt.getClaimAsString("evento"))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Você não tem acesso a este evento.");
         }

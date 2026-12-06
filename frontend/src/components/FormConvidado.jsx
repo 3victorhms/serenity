@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { api } from '../api.js'
 import { Botao, Campo, Erro } from './ui.jsx'
 
-/** Adicionar uma pessoa. Na portaria ela já entra como "chegou". */
 export default function FormConvidado({ eventoId, nomeInicial = '', textoBotao, aoSalvar }) {
   const [nome, setNome] = useState(nomeInicial)
   const [observacao, setObservacao] = useState('')

@@ -4,11 +4,8 @@ import java.security.SecureRandom;
 
 import org.springframework.stereotype.Component;
 
-/** Gera o código que os seguranças digitam para entrar no evento. */
 @Component
 public class GeradorCodigo {
-
-    // Sem 0/O, 1/I/L, para não confundir na hora de digitar
     private static final String LETRAS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
     private static final int TAMANHO = 6;
 

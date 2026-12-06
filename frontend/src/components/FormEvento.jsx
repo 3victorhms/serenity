@@ -3,7 +3,6 @@ import { api } from '../api.js'
 import { TIPOS, paraCampoData } from '../util.js'
 import { Botao, Campo, Erro } from './ui.jsx'
 
-/** Criar ou editar um evento. `evento` vazio = novo. */
 export default function FormEvento({ evento, aoSalvar }) {
   const [nome, setNome] = useState(evento?.nome || '')
   const [tipo, setTipo] = useState(evento?.tipo || 'CASAMENTO')

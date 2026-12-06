@@ -26,7 +26,6 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/eventos")
 public class EventoController {
-
     private final EventoRepository eventos;
     private final ConvidadoRepository convidados;
     private final GeradorCodigo gerador;
@@ -40,7 +39,6 @@ public class EventoController {
         this.acesso = acesso;
     }
 
-    /** Lista de eventos da cerimonialista, do mais recente para o mais antigo. */
     @GetMapping
     @Transactional(readOnly = true)
     public List<EventoDto> listar() {
@@ -67,7 +65,6 @@ public class EventoController {
         return EventoDto.de(eventos.save(evento), true);
     }
 
-    /** Serve para a cerimonialista e para o segurança do evento (sem o código). */
     @GetMapping("/{id}")
     @Transactional(readOnly = true)
     public EventoDto buscar(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
@@ -95,7 +92,6 @@ public class EventoController {
         eventos.delete(acesso.verificar(jwt, id));
     }
 
-    /** Troca o código. Os seguranças que entraram com o código antigo saem na hora. */
     @PostMapping("/{id}/codigo")
     @Transactional
     public EventoDto novoCodigo(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {

@@ -16,10 +16,8 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
-/** Todo erro volta no formato { "mensagem": "..." }, que o front-end mostra na tela. */
 @RestControllerAdvice
 public class TratadorErros {
-
     private static final Logger log = LoggerFactory.getLogger(TratadorErros.class);
 
     public record Erro(String mensagem, Map<String, String> campos) {
@@ -54,7 +52,6 @@ public class TratadorErros {
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<Erro> inesperado(Exception e) {
-        // Erros "normais" do Spring (método não permitido, etc.) mantêm o status deles
         if (e instanceof ErrorResponse resposta && resposta.getStatusCode().value() < 500) {
             return ResponseEntity.status(resposta.getStatusCode()).body(new Erro("Pedido inválido."));
         }

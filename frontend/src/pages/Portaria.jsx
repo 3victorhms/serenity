@@ -8,7 +8,6 @@ import { Aviso, Botao, Busca, Erro, Girando, Painel, Progresso, Segmentos } from
 import { useAtualizacao, useAviso } from '../hooks.js'
 import { FILTROS, dataPorExtenso, filtrar } from '../util.js'
 
-/** Tela do segurança na entrada do evento. */
 export default function Portaria() {
   const navegar = useNavigate()
   const sessao = lerSessao()
@@ -18,7 +17,7 @@ export default function Portaria() {
   const [erro, setErro] = useState(null)
   const [busca, setBusca] = useState('')
   const [filtro, setFiltro] = useState('todos')
-  const [painel, setPainel] = useState(null) // 'adicionar' | convidado
+  const [painel, setPainel] = useState(null)
   const [aviso, setAviso] = useAviso(6000)
 
   const carregar = useCallback(async () => {
@@ -39,7 +38,6 @@ export default function Portaria() {
     carregar()
   }, [carregar])
 
-  // Vários seguranças podem estar na porta: a lista se atualiza sozinha
   useAtualizacao(carregar, 8000)
 
   const fechar = useCallback(() => setPainel(null), [])
@@ -49,7 +47,6 @@ export default function Portaria() {
   }
 
   async function marcar(c) {
-    // Mostra na hora; se o servidor recusar, volta como estava
     trocar({ ...c, presente: true, chegadaEm: new Date().toISOString() })
     setAviso({ texto: `${c.nome} chegou.`, desfazer: c })
     try {

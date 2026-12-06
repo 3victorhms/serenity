@@ -14,7 +14,6 @@ public record ConvidadoDto(
         boolean presente,
         Instant chegadaEm,
         boolean adicionadoNaEntrada) {
-
     public static ConvidadoDto de(Convidado c) {
         return new ConvidadoDto(c.getId(), c.getNome(), c.getObservacao(), c.getChegadaEm() != null,
                 c.getChegadaEm(), c.isAdicionadoNaEntrada());
@@ -25,7 +24,6 @@ public record ConvidadoDto(
             @Size(max = 300, message = "Observação muito longa.") String observacao) {
     }
 
-    /** Lista colada pela cerimonialista: uma linha por convidado. */
     public record Lote(
             @NotEmpty(message = "A lista está vazia.") @Size(max = 2000, message = "Envie no máximo 2000 nomes por vez.") List<String> linhas) {
     }

@@ -1,9 +1,5 @@
 import { hora } from '../util.js'
 
-/**
- * Lista de convidados. Na portaria, cada linha tem o botão "Chegou";
- * tocar no nome abre os detalhes (aoTocar).
- */
 export default function ListaConvidados({ convidados, aoTocar, aoMarcar }) {
   return (
     <ul className="divide-y divide-linha overflow-hidden rounded-2xl bg-cartao">

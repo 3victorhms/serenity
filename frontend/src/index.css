@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-/*
-  Cores do app. Para trocar o rosa pelo tom exato da logo,
-  mude --destaque (modo claro) e --destaque no bloco do modo escuro.
-*/
 :root {
   --fundo: #f5f2f3;
   --cartao: #ffffff;
@@ -67,7 +63,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Campos com 17px: o iPhone não dá zoom ao tocar */
 input,
 textarea,
 select {

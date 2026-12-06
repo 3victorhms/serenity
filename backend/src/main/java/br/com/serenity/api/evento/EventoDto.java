@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-/** O que a API devolve sobre um evento. O código só vai para a cerimonialista. */
 public record EventoDto(
         Long id,
         String nome,
@@ -17,7 +16,6 @@ public record EventoDto(
         String codigoAcesso,
         long totalConvidados,
         long presentes) {
-
     public static EventoDto de(Evento e, boolean incluirCodigo, long total, long presentes) {
         return new EventoDto(e.getId(), e.getNome(), e.getTipo(), e.getDataHora(), e.getLocal(),
                 e.getObservacoes(), incluirCodigo ? e.getCodigoAcesso() : null, total, presentes);
@@ -27,7 +25,6 @@ public record EventoDto(
         return de(e, incluirCodigo, 0, 0);
     }
 
-    /** O que a cerimonialista envia ao criar ou editar um evento. */
     public record Form(
             @NotBlank(message = "Informe o nome do evento.") @Size(max = 120) String nome,
             @NotNull(message = "Escolha o tipo do evento.") TipoEvento tipo,

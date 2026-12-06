@@ -17,7 +17,7 @@ export default function EventoAdmin() {
   const [erro, setErro] = useState(null)
   const [busca, setBusca] = useState('')
   const [filtro, setFiltro] = useState('todos')
-  const [painel, setPainel] = useState(null) // 'editar' | 'adicionar' | 'importar' | convidado
+  const [painel, setPainel] = useState(null)
   const [aviso, setAviso] = useAviso()
   const [trocandoCodigo, setTrocandoCodigo] = useState(false)
 
@@ -36,7 +36,6 @@ export default function EventoAdmin() {
     carregar()
   }, [carregar])
 
-  // Atualiza sozinho para acompanhar as chegadas durante o evento
   useAtualizacao(carregar, 15000)
 
   const fechar = useCallback(() => setPainel(null), [])
@@ -64,7 +63,6 @@ export default function EventoAdmin() {
       try {
         await navigator.share({ text: texto })
       } catch {
-        /* cancelado */
       }
       return
     }

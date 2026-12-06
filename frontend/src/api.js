@@ -1,4 +1,3 @@
-// Endereço da API. No Render, defina VITE_API_URL no Static Site.
 const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8080').replace(/\/+$/, '')
 
 const CHAVE_SESSAO = 'serenity.sessao'
@@ -23,7 +22,6 @@ export function salvarSessao(sessao) {
   try {
     localStorage.setItem(CHAVE_SESSAO, JSON.stringify(sessao))
   } catch {
-    // modo privado do Safari pode bloquear; a sessão vale só nesta aba
   }
   sessaoEmMemoria = sessao
 }
@@ -38,17 +36,14 @@ export function sair() {
   try {
     localStorage.removeItem(CHAVE_SESSAO)
   } catch {
-    /* ignora */
   }
   sessaoEmMemoria = null
 }
 
-/** Mensagem para mostrar na tela de entrada depois de sair (ex.: código trocado). */
 export function guardarAviso(texto) {
   try {
     sessionStorage.setItem(CHAVE_AVISO, texto)
   } catch {
-    /* ignora */
   }
 }
 
@@ -84,12 +79,10 @@ export async function api(caminho, { metodo = 'GET', corpo } = {}) {
   try {
     dados = await resposta.json()
   } catch {
-    /* resposta sem corpo */
   }
 
   if (!resposta.ok) {
     const mensagem = dados?.mensagem || 'Algo deu errado. Tente de novo.'
-    // Sessão vencida ou código trocado: volta para a tela de entrada
     if (resposta.status === 401 && sessao?.token) {
       const destino = sessao.perfil === 'ADMIN' ? '/admin/entrar' : '/'
       sair()

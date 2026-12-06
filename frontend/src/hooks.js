@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** Fica true se `ativo` durar mais que `ms` (ex.: servidor grátis do Render acordando). */
 export function useDemora(ativo, ms = 4000) {
   const [demorou, setDemorou] = useState(false)
   useEffect(() => {
@@ -14,7 +13,6 @@ export function useDemora(ativo, ms = 4000) {
   return demorou
 }
 
-/** Chama `fn` a cada `ms` enquanto a aba estiver visível. */
 export function useAtualizacao(fn, ms) {
   const ref = useRef(fn)
   ref.current = fn
@@ -44,7 +42,6 @@ export function useAtualizacao(fn, ms) {
   }, [ms])
 }
 
-/** Mensagem curta que some sozinha, com ação opcional (ex.: Desfazer). */
 export function useAviso(duracao = 5000) {
   const [aviso, setAviso] = useState(null)
   useEffect(() => {

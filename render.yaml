@@ -1,9 +1,4 @@
-# Blueprint do Render: cria a API e o site de uma vez.
-# No Render: New > Blueprint > escolha este repositório.
-# Os valores com "sync: false" são pedidos na tela na hora de criar.
-
 services:
-  # API (Spring Boot, via Docker)
   - type: web
     name: serenity-api
     runtime: docker
@@ -14,33 +9,17 @@ services:
     dockerContext: .
     healthCheckPath: /api/health
     envVars:
-      - key: DATABASE_URL          # jdbc:postgresql://HOST.neon.tech/BANCO?sslmode=require
+      - key: DATABASE_URL
         sync: false
       - key: DATABASE_USERNAME
         sync: false
       - key: DATABASE_PASSWORD
         sync: false
-      - key: ADMIN_EMAIL           # e-mail de login da cerimonialista
+      - key: ADMIN_EMAIL
         sync: false
-      - key: ADMIN_PASSWORD        # senha de login da cerimonialista
+      - key: ADMIN_PASSWORD
         sync: false
-      - key: CORS_ORIGINS          # endereço do site, ex.: https://serenity-frontend.onrender.com
+      - key: CORS_ORIGINS
         sync: false
       - key: JWT_SECRET
         generateValue: true
-
-  # Site (React, arquivos estáticos)
-  - type: web
-    name: serenity-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - key: VITE_API_URL          # endereço da API, ex.: https://serenity-api.onrender.com
-        sync: false
-    routes:
-      # Todas as páginas são do React: o servidor sempre entrega o index.html
-      - type: rewrite
-        source: /*
-        destination: /index.html

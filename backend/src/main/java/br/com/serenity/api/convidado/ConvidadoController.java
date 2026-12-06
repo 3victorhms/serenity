@@ -27,7 +27,6 @@ import jakarta.validation.Valid;
 @RestController
 @RequestMapping("/api/eventos/{eventoId}/convidados")
 public class ConvidadoController {
-
     private static final int MAX_NOME = 150;
     private static final int MAX_OBS = 300;
 
@@ -46,10 +45,6 @@ public class ConvidadoController {
         return convidados.findByEventoIdOrderByNomeAsc(eventoId).stream().map(ConvidadoDto::de).toList();
     }
 
-    /**
-     * Adiciona uma pessoa. Quando é o segurança que adiciona (alguém que chegou e não
-     * estava na lista), ela já entra como presente e marcada como "adicionada na entrada".
-     */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
@@ -64,10 +59,6 @@ public class ConvidadoController {
         return ConvidadoDto.de(convidados.save(c));
     }
 
-    /**
-     * Importa uma lista colada. Cada linha é um convidado; o que vier depois de ";"
-     * vira observação (ex.: "Maria Souza; mesa 4").
-     */
     @PostMapping("/lote")
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
@@ -112,7 +103,6 @@ public class ConvidadoController {
         convidados.delete(buscar(eventoId, id));
     }
 
-    /** Marca que a pessoa chegou. Se já estava marcada, mantém o horário da primeira vez. */
     @PostMapping("/{id}/presenca")
     @Transactional
     public ConvidadoDto marcarPresenca(@PathVariable Long eventoId, @PathVariable Long id,
@@ -125,7 +115,6 @@ public class ConvidadoController {
         return ConvidadoDto.de(c);
     }
 
-    /** Desfaz a presença (marcou a pessoa errada). */
     @DeleteMapping("/{id}/presenca")
     @Transactional
     public ConvidadoDto desmarcarPresenca(@PathVariable Long eventoId, @PathVariable Long id,

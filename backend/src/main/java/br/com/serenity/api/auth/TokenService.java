@@ -14,7 +14,6 @@ import br.com.serenity.api.evento.Evento;
 
 @Service
 public class TokenService {
-
     private static final Duration VALIDADE_ADMIN = Duration.ofDays(7);
     private static final Duration VALIDADE_SEGURANCA = Duration.ofHours(20);
 
@@ -35,10 +34,6 @@ public class TokenService {
         return assinar(claims);
     }
 
-    /**
-     * Token do segurança: vale só para um evento e só enquanto o código não for trocado
-     * (o código vai junto no token e é conferido a cada pedido).
-     */
     public String tokenSeguranca(Evento evento) {
         Instant agora = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()

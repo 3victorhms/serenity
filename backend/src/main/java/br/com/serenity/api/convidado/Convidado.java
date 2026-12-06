@@ -17,7 +17,6 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "convidado")
 public class Convidado {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -32,7 +31,6 @@ public class Convidado {
     @Column(length = 300)
     private String observacao;
 
-    /** Preenchido quando o segurança marca que a pessoa chegou. */
     @Column(name = "chegada_em")
     private Instant chegadaEm;
 
