@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  --fundo: #f5f2f3;
+  --cartao: #ffffff;
+  --tinta: #1e1a1d;
+  --tinta-2: #6f6870;
+  --linha: #e7e1e4;
+  --destaque: #b5486e;
+  --sobre-destaque: #ffffff;
+  --destaque-suave: #f7e6ec;
+  --ok: #24875a;
+  --ok-suave: #e1f3e9;
+  --perigo: #c9372c;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #000000;
+    --cartao: #1c191b;
+    --tinta: #f4eff2;
+    --tinta-2: #a39aa0;
+    --linha: #322d31;
+    --destaque: #ee8fb0;
+    --sobre-destaque: #2a0f1a;
+    --destaque-suave: #3a2430;
+    --ok: #4cc38a;
+    --ok-suave: #15301f;
+    --perigo: #ff6b61;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-cartao: var(--cartao);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-linha: var(--linha);
+  --color-destaque: var(--destaque);
+  --color-sobre-destaque: var(--sobre-destaque);
+  --color-destaque-suave: var(--destaque-suave);
+  --color-ok: var(--ok);
+  --color-ok-suave: var(--ok-suave);
+  --color-perigo: var(--perigo);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-convite: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea,
+select {
+  font-size: 17px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+  }
+}
+
+.pb-seguro {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.pt-seguro {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@keyframes subir {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anim-subir {
+  animation: subir 260ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.anim-aparecer {
+  animation: aparecer 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-subir,
+  .anim-aparecer {
+    animation: none;
+  }
+}
