@@ -4,6 +4,7 @@ import { api, lerSessao, sair } from '../api.js'
 import FormConvidado from '../components/FormConvidado.jsx'
 import ListaConvidados from '../components/ListaConvidados.jsx'
 import PainelConvidado from '../components/PainelConvidado.jsx'
+import PuxarParaAtualizar from '../components/PuxarParaAtualizar.jsx'
 import { Aviso, Botao, Busca, Erro, Girando, Painel, Progresso, Segmentos } from '../components/ui.jsx'
 import { useAtualizacao, useAviso } from '../hooks.js'
 import { FILTROS, dataPorExtenso, filtrar } from '../util.js'
@@ -67,6 +68,25 @@ export default function Portaria() {
     }
   }
 
+  async function desmarcar(c) {
+    trocar({ ...c, presente: false, chegadaEm: null })
+    setAviso({ texto: `Chegada de ${c.nome} desfeita.` })
+    try {
+      trocar(await api(`/api/eventos/${eventoId}/convidados/${c.id}/presenca`, { metodo: 'DELETE' }))
+    } catch (err) {
+      trocar(c)
+      setAviso({ texto: err.message })
+    }
+  }
+
+  const acoes = (c) => ({
+    esquerda: [
+      c.presente
+        ? { rotulo: 'Desfazer', cor: 'neutro', aoAgir: () => desmarcar(c) }
+        : { rotulo: 'Chegou', cor: 'ok', aoAgir: () => marcar(c) },
+    ],
+  })
+
   function sairDaPortaria() {
     if (!window.confirm('Sair da lista? Para voltar, você vai precisar do código do evento.')) return
     sair()
@@ -85,6 +105,7 @@ export default function Portaria() {
 
   return (
     <main className="pt-seguro mx-auto min-h-dvh max-w-lg px-4 pb-32">
+      <PuxarParaAtualizar aoAtualizar={carregar} />
       <div className="flex items-center justify-between">
         <span className="text-[15px] text-tinta-2">Portaria</span>
         <button onClick={sairDaPortaria} className="-mr-1 min-h-11 px-1 text-destaque">
@@ -138,7 +159,7 @@ export default function Portaria() {
       )}
 
       {convidados && visiveis.length > 0 && (
-        <ListaConvidados convidados={visiveis} aoTocar={(c) => setPainel(c)} aoMarcar={marcar} />
+        <ListaConvidados convidados={visiveis} aoTocar={(c) => setPainel(c)} aoMarcar={marcar} acoes={acoes} />
       )}
 
       {convidados && visiveis.length === 0 && (

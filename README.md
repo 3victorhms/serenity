@@ -81,6 +81,15 @@ O `netlify.toml` na raiz já diz ao Netlify para compilar a pasta `frontend` e p
 - Em **Project configuration > Environment variables**, defina `VITE_API_URL` com o endereço da API (ex.: `https://serenity-v6i6.onrender.com`).
 - Ela é lida na hora do build: depois de mudar, faça um novo deploy.
 
+## Gestos
+
+- **Arrastar o nome para a direita:** marca que a pessoa chegou, ou desfaz a chegada se ela já estava marcada. Arrastando até o fim, a ação acontece direto; arrastando só um pouco, aparece o botão.
+- **Arrastar para a esquerda (só a cerimonialista):** mostra **Editar** e **Apagar**. Arrastando até o fim, apaga (com confirmação).
+- **Puxar a lista para baixo:** recarrega.
+- **Arrastar a janela de baixo para baixo:** fecha, como no iPhone.
+
+Os botões normais continuam funcionando para quem não usa os gestos.
+
 ## Como funciona a segurança
 
 - O token da cerimonialista vale 7 dias. O do segurança vale 20 horas e só para o evento do código que ele digitou.

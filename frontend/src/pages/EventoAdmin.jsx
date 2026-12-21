@@ -5,6 +5,7 @@ import FormConvidado from '../components/FormConvidado.jsx'
 import FormEvento from '../components/FormEvento.jsx'
 import ListaConvidados from '../components/ListaConvidados.jsx'
 import PainelConvidado from '../components/PainelConvidado.jsx'
+import PuxarParaAtualizar from '../components/PuxarParaAtualizar.jsx'
 import { Aviso, Botao, Busca, Campo, Erro, Girando, Painel, Progresso, Segmentos } from '../components/ui.jsx'
 import { useAtualizacao, useAviso } from '../hooks.js'
 import { FILTROS, TIPOS, dataPorExtenso, filtrar } from '../util.js'
@@ -44,6 +45,47 @@ export default function EventoAdmin() {
     setConvidados((lista) => lista.map((x) => (x.id === c.id ? c : x)))
     setPainel(null)
   }
+
+  function trocarConvidado(c) {
+    setConvidados((lista) => lista.map((x) => (x.id === c.id ? c : x)))
+  }
+
+  async function alternarPresenca(c) {
+    const chegadaEm = c.presente ? null : new Date().toISOString()
+    trocarConvidado({ ...c, presente: !c.presente, chegadaEm })
+    try {
+      trocarConvidado(
+        await api(`/api/eventos/${id}/convidados/${c.id}/presenca`, { metodo: c.presente ? 'DELETE' : 'POST' }),
+      )
+    } catch (err) {
+      trocarConvidado(c)
+      setAviso({ texto: err.message })
+    }
+  }
+
+  async function apagarConvidado(c) {
+    if (!window.confirm(`Apagar ${c.nome} da lista?`)) return
+    setConvidados((lista) => lista.filter((x) => x.id !== c.id))
+    try {
+      await api(`/api/eventos/${id}/convidados/${c.id}`, { metodo: 'DELETE' })
+      setAviso({ texto: `${c.nome} foi apagado da lista.` })
+    } catch (err) {
+      setConvidados((lista) => [...lista, c])
+      setAviso({ texto: err.message })
+    }
+  }
+
+  const acoes = (c) => ({
+    esquerda: [
+      c.presente
+        ? { rotulo: 'Desfazer', cor: 'neutro', aoAgir: () => alternarPresenca(c) }
+        : { rotulo: 'Chegou', cor: 'ok', aoAgir: () => alternarPresenca(c) },
+    ],
+    direita: [
+      { rotulo: 'Apagar', cor: 'perigo', aoAgir: () => apagarConvidado(c) },
+      { rotulo: 'Editar', cor: 'neutro', aoAgir: () => setPainel(c) },
+    ],
+  })
 
   async function novoCodigo() {
     if (!window.confirm('Gerar um novo código? Os seguranças que já entraram vão precisar digitar o código novo.')) return
@@ -100,6 +142,7 @@ export default function EventoAdmin() {
 
   return (
     <main className="pt-seguro pb-seguro mx-auto min-h-dvh max-w-2xl px-4">
+      <PuxarParaAtualizar aoAtualizar={carregar} />
       <div className="flex items-center justify-between">
         <Link to="/admin" className="-ml-1 flex min-h-11 items-center px-1 text-destaque">
           ‹ Eventos
@@ -167,7 +210,7 @@ export default function EventoAdmin() {
         ) : visiveis.length === 0 ? (
           <p className="px-4 py-8 text-center text-tinta-2">Ninguém encontrado.</p>
         ) : (
-          <ListaConvidados convidados={visiveis} aoTocar={(c) => setPainel(c)} />
+          <ListaConvidados convidados={visiveis} aoTocar={(c) => setPainel(c)} acoes={acoes} />
         )}
       </div>
 
