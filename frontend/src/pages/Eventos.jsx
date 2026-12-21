@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { api, sair } from '../api.js'
+import CartaoFaceId from '../components/CartaoFaceId.jsx'
 import FormEvento from '../components/FormEvento.jsx'
-import { Botao, Erro, Girando, Grupo, Painel } from '../components/ui.jsx'
-import { useDemora } from '../hooks.js'
+import { Aviso, Botao, Erro, Girando, Grupo, Painel } from '../components/ui.jsx'
+import { useAviso, useDemora } from '../hooks.js'
 import { TIPOS, diaDoMes, hora, mesCurto, paraData } from '../util.js'
 
 export default function Eventos() {
@@ -12,6 +13,7 @@ export default function Eventos() {
   const [erro, setErro] = useState(null)
   const [criando, setCriando] = useState(false)
   const demorou = useDemora(eventos === null && !erro)
+  const [aviso, setAviso] = useAviso()
 
   const carregar = useCallback(async () => {
     try {
@@ -52,6 +54,8 @@ export default function Eventos() {
       </div>
       <h1 className="mt-1 mb-6 text-[34px] font-bold tracking-tight">Eventos</h1>
 
+      <CartaoFaceId aoAtivar={() => setAviso('Face ID ativado neste aparelho.')} />
+
       <Erro>{erro}</Erro>
       {erro && (
         <Botao variante="suave" onClick={carregar} className="mt-3 w-full">
@@ -86,6 +90,8 @@ export default function Eventos() {
       <Painel aberto={criando} aoFechar={fecharCriacao} titulo="Novo evento">
         <FormEvento aoSalvar={(e) => navegar(`/admin/eventos/${e.id}`)} />
       </Painel>
+
+      <Aviso texto={aviso} />
     </main>
   )
 }

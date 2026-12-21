@@ -88,7 +88,15 @@ O `netlify.toml` na raiz já diz ao Netlify para compilar a pasta `frontend` e p
 - Depois de 10 tentativas erradas de código ou senha em 5 minutos, o acesso fica bloqueado por alguns minutos.
 - O segurança vê a lista e marca chegadas, mas não vê o código, não edita nem apaga ninguém.
 
+## Face ID (chave de acesso)
+
+- Depois de entrar com e-mail e senha, a cerimonialista vê o cartão **Ativar Face ID** na tela de eventos. A partir daí, aquele aparelho mostra o botão **Entrar com Face ID** no login.
+- A chave fica no aparelho (no iPhone, no Chaves do iCloud). O servidor guarda só a parte pública, nas tabelas `user_entities` e `user_credentials`.
+- A chave vale para o endereço do site. Por padrão, o domínio é o do primeiro endereço em `CORS_ORIGINS` (ex.: `serenity-cerimonial.netlify.app`). Para usar outro, defina `WEBAUTHN_RP_ID`.
+- Se o site mudar de endereço, ou se `ADMIN_EMAIL` mudar, as chaves antigas deixam de valer e é preciso ativar o Face ID de novo.
+- O login com e-mail e senha continua funcionando como reserva.
+
 ## Ajustes comuns
 
 - **Cor da marca:** `frontend/src/index.css`, variável `--destaque` (modo claro e modo escuro).
-- **Testes da API:** com a API rodando, `ADMIN_EMAIL=... ADMIN_PASSWORD=... ./backend/scripts/teste-api.sh`. Eles também rodam no GitHub Actions a cada push.
+- **Testes da API:** com a API rodando, `ADMIN_EMAIL=... ADMIN_PASSWORD=... ./backend/scripts/teste-api.sh` e `ADMIN_EMAIL=... ADMIN_PASSWORD=... node backend/scripts/teste-chave.mjs` (este simula um aparelho com Face ID). Eles também rodam no GitHub Actions a cada push.
