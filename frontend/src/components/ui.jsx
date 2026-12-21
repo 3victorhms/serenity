@@ -1,4 +1,4 @@
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 
 export function Botao({ variante = 'principal', carregando, children, className = '', ...props }) {
   const estilos = {
@@ -62,6 +62,9 @@ export function Grupo({ titulo, children, className = '' }) {
 }
 
 export function Painel({ aberto, aoFechar, titulo, children }) {
+  const folha = useRef(null)
+  const arraste = useRef(null)
+
   useEffect(() => {
     if (!aberto) return
     const tecla = (e) => e.key === 'Escape' && aoFechar()
@@ -75,16 +78,57 @@ export function Painel({ aberto, aoFechar, titulo, children }) {
   }, [aberto, aoFechar])
 
   if (!aberto) return null
+
+  function inicioArraste(e) {
+    if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return
+    arraste.current = { y: e.clientY, t: performance.now(), dy: 0 }
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    folha.current.style.transition = 'none'
+  }
+
+  function moverArraste(e) {
+    const a = arraste.current
+    if (!a) return
+    a.dy = Math.max(0, e.clientY - a.y)
+    folha.current.style.transform = a.dy ? `translateY(${a.dy}px)` : ''
+  }
+
+  function fimArraste() {
+    const a = arraste.current
+    if (!a) return
+    arraste.current = null
+    const velocidade = a.dy / Math.max(1, performance.now() - a.t)
+    folha.current.style.transition = 'transform 220ms cubic-bezier(0.32, 0.72, 0, 1)'
+    if (a.dy > 110 || (a.dy > 30 && velocidade > 0.6)) {
+      folha.current.style.transform = 'translateY(100%)'
+      setTimeout(aoFechar, 200)
+    } else {
+      folha.current.style.transform = ''
+    }
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={titulo}>
       <button aria-label="Fechar" className="anim-aparecer absolute inset-0 bg-black/40" onClick={aoFechar} />
-      <div className="anim-subir pb-seguro relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-fundo px-4 pt-2 sm:rounded-3xl">
-        <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-linha sm:hidden" />
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h2 className="text-[20px] font-semibold">{titulo}</h2>
-          <button onClick={aoFechar} className="min-h-11 px-1 text-[17px] text-destaque">
-            Fechar
-          </button>
+      <div
+        ref={folha}
+        className="anim-subir pb-seguro relative max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-fundo px-4 pt-2 sm:rounded-3xl"
+      >
+        <div
+          onPointerDown={inicioArraste}
+          onPointerMove={moverArraste}
+          onPointerUp={fimArraste}
+          onPointerCancel={fimArraste}
+          style={{ touchAction: 'none' }}
+          className="-mx-4 -mt-2 mb-4 px-4 pt-2"
+        >
+          <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-linha sm:hidden" />
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-[20px] font-semibold">{titulo}</h2>
+            <button onClick={aoFechar} className="min-h-11 px-1 text-[17px] text-destaque">
+              Fechar
+            </button>
+          </div>
         </div>
         {children}
       </div>

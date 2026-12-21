@@ -1,10 +1,11 @@
 import { hora } from '../util.js'
+import LinhaDeslizante from './LinhaDeslizante.jsx'
 
-export default function ListaConvidados({ convidados, aoTocar, aoMarcar }) {
+export default function ListaConvidados({ convidados, aoTocar, aoMarcar, acoes }) {
   return (
     <ul className="divide-y divide-linha overflow-hidden rounded-2xl bg-cartao">
       {convidados.map((c) => (
-        <li key={c.id} className="flex items-center gap-3 pr-3">
+        <LinhaDeslizante key={c.id} {...acoes?.(c)} className="flex items-center gap-3 pr-3">
           <button
             onClick={() => aoTocar(c)}
             className="min-h-14 min-w-0 flex-1 py-2.5 pl-4 text-left active:bg-linha/50"
@@ -36,7 +37,7 @@ export default function ListaConvidados({ convidados, aoTocar, aoMarcar }) {
               Chegou
             </button>
           ) : null}
-        </li>
+        </LinhaDeslizante>
       ))}
     </ul>
   )
