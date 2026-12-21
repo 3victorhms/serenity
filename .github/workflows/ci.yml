@@ -45,6 +45,8 @@ jobs:
           exit 1
       - name: Testar a API
         run: ./scripts/teste-api.sh
+      - name: Testar o Face ID
+        run: node scripts/teste-chave.mjs
       - name: Log da API
         if: always()
         run: cat api.log || true

@@ -52,6 +52,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/eventos/*/convidados/lote").hasAuthority(ADMIN)
                         .requestMatchers(HttpMethod.PUT, "/api/eventos/*/convidados/*").hasAuthority(ADMIN)
                         .requestMatchers(HttpMethod.DELETE, "/api/eventos/*/convidados/*").hasAuthority(ADMIN)
+                        .requestMatchers("/api/chaves", "/api/chaves/**").hasAuthority(ADMIN)
                         .requestMatchers("/api/**").hasAnyAuthority(ADMIN, SEGURANCA)
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));
