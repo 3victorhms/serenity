@@ -9,9 +9,9 @@ export function Botao({ variante = 'principal', carregando, children, className 
   }
   return (
     <button
+      {...props}
       className={`min-h-12 rounded-xl px-4 text-[17px] transition-opacity active:opacity-60 disabled:opacity-40 ${estilos[variante]} ${className}`}
       disabled={carregando || props.disabled}
-      {...props}
     >
       {carregando ? <Girando /> : children}
     </button>
